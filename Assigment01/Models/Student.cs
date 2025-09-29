@@ -28,9 +28,15 @@ namespace Assigment01.Models
         //public string? FName { get; set; }
         //[Column("lastname", TypeName = "varchat(50)")]
         //public string? LName { get; set; }
-        
+
         //public string? Address { get; set; } 
         #endregion
 
-    }
+        #region RelationShip
+        [InverseProperty(nameof(StudentCourse.Student))]
+        public ICollection<StudentCourse> StudentCourses { get; set; } = new HashSet<StudentCourse>();
+
+        #endregion
+        [InverseProperty(nameof(Department.Students))]
+        public Department? Dept { get; set; }        }
 }

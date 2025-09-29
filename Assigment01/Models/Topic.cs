@@ -21,5 +21,7 @@ namespace Assigment01.Models
         //[MinLength(3, ErrorMessage = "name must be less than 3 cahr")]
         //public string? Name { get; set; } 
         #endregion
+        [InverseProperty(nameof(Course.Topics))]
+        public ICollection<Course> Courses { get; set; } = new HashSet<Course>();
     }
 }

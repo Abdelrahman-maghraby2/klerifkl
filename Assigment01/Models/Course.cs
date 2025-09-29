@@ -30,6 +30,12 @@ namespace Assigment01.Models
         //public string Name { get; set; }
         //public string? Description { get; set; }
         #endregion
+        [InverseProperty(nameof(Course_Instractor.Crs))]
+        public ICollection<Course_Instractor> Crs_ins { get; set; } = new HashSet<Course_Instractor>();
 
+        [InverseProperty(nameof(Topic.Courses))]
+        public ICollection<Topic> Topics { get; set; } = new HashSet<Topic>();
+        
+       public ICollection<StudentCourse> StudentCourses { get; set; } = new HashSet<StudentCourse>();
     }
 }

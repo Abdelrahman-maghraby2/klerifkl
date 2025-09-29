@@ -26,5 +26,9 @@ namespace Assigment01.Models
         //public int Ins_ID { get; set; }
         //public string? HiringDate { get; set; } 
         #endregion
+        [InverseProperty(nameof(Student.Dept))]
+        public ICollection<Student> Students { get; set; } = new HashSet<Student>();
+        [InverseProperty(nameof(Instractor.Departments))]
+        public ICollection<Instractor> Instractors { get; set; } = new HashSet<Instractor>();
     }
 }

@@ -34,5 +34,10 @@ namespace Assigment01.Models
         //public string? Address { get; set; }
         //public string? HourDate { get; set; }
         #endregion
+        [InverseProperty(nameof(Models.Course_Instractor.Ins))]
+        public ICollection<Course_Instractor> crs_ins { get; set; } = new HashSet<Course_Instractor>();
+        [InverseProperty(nameof(Models.Department.Instractors))]
+        public ICollection<Department> Departments { get; set; } = new HashSet<Department>();
+
     }
 }

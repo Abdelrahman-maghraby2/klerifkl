@@ -16,5 +16,16 @@ namespace Assigment01.Models
       
         public int Cours_id { get; set; }
         public int Grade { get; set; }
+
+        #region RelationShip
+        #region studentcourse&&student
+        [InverseProperty(nameof(Student.StudentCourses))]
+        public Student Student { get; set; } = null!;
+        #endregion
+        #region course&&studentcourse
+        [InverseProperty(nameof(Course.StudentCourses))]
+        public Course Course { get; set; } = null!;
+        #endregion
+        #endregion
     }
 }
